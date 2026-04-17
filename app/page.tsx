@@ -6,6 +6,8 @@ import { LogOut, LayoutDashboard, Mail } from "lucide-react";
 import { Button } from "@/components/button";
 import { auth } from "@/lib/auth";
 import { signOutAction } from "@/actions/auth";
+import GoogleButton from "@/components/google";
+import GithubButton from "@/components/github";
 
 export default async function Home() {
   const session = await auth.api.getSession({
@@ -47,6 +49,13 @@ export default async function Home() {
             >
               <Link href="/signup">Create Account</Link>
             </Button>
+            <div className="flex items-center gap-3 my-4">
+              <div className="h-px flex-1 bg-gray-200" />
+              <span className="text-xs text-gray-400">OR</span>
+              <div className="h-px flex-1 bg-gray-200" />
+            </div>
+            <GoogleButton />
+            <GithubButton />
           </div>
         </div>
       </div>
